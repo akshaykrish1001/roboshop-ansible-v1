@@ -1,0 +1,3 @@
+- name: test the inventory variable
+  debug:
+    msg: "{{ app_name }}"
