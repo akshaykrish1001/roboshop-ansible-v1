@@ -1,3 +1,7 @@
-- name: test the inventory variable
-  debug:
-    msg: "{{ app_name }}"
+- name: configure mongodb server
+  hosts: mongodb
+  become: yes
+  tasks:
+  - name: test the inventory variable
+    debug:
+      msg: "{{ app_name }}"
