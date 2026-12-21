@@ -4,23 +4,23 @@
   tasks:
   - name: copy rabbitmqrepo
     copy:
-     src: rabbitmq.repo
-     dest: /etc/yum.repos.d/rabbitmq.repo
+      src: rabbitmq.repo
+      dest: /etc/yum.repos.d/rabbitmq.repo
 
   - name: install rabbitmq server
     dnf:
-      name: 
+      name:
         - erlang
         - rabbitmq-server
       state: present
 
   - name: start and enable rabbitmq server
-  service:
-    name: rabbitmq-server
-    state: started
-    enabled: yes
+    service:
+      name: rabbitmq-server
+      state: started
+      enabled: yes
 
-   -name: create rabbitmq user
+  - name: create rabbitmq user
     community.rabbitmq.rabbitmq_user:
       user: roboshop
       password: roboshop123
