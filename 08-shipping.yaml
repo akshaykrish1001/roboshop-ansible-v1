@@ -1,0 +1,5 @@
+- name: configure shipping server
+  hosts: local
+  become: yes
+  tasks:
+    - name: enable 
