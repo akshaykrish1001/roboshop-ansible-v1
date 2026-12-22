@@ -2,16 +2,11 @@
   hosts: payment
   become: yes
   tasks:
-  - name: enable maven 3.9
-    command: dnf module enable maven:3.9 -y
-
-  - name: install maven and java25
+  - name: install python3.14
     dnf:
       name:
-      - maven
-      - java-25-openjdk-devel
-      - maven-openjdk25 # installing this so that we no need to set JAVA_HOME again
-      - mysql
+      - python3.14
+      - python3.14-pip
       state: present
 
   - name: create roboshop system user
@@ -55,7 +50,6 @@
       virtualenv: /app/.venv
       virtualenv_command: python3.14 -m venv
 
-  
   - name: copy payment service
     template:
       src: payment.service.j2
